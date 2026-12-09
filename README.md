@@ -11,7 +11,12 @@ it) and your Wrapped appears. It all happens in your browser tab: your library
 is decrypted and read in memory, nothing is uploaded, and your files are never
 changed. Works in Chrome, Edge, Safari and Firefox.
 
-Or download the app, which finds your library for you:
+**Website or app?** The website can't look around your computer, so you have
+to find and choose your Rekordbox folder yourself (the page shows where it
+usually is). The app finds your library automatically, even on an external
+drive.
+
+Or download the app:
 
 ## Download
 
