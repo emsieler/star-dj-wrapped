@@ -10,5 +10,5 @@ if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
 Remove-Item -Recurse -Force build, dist -ErrorAction SilentlyContinue
 .venv\Scripts\python -m PyInstaller --noconfirm star_dj_wrapped.spec
 New-Item -ItemType Directory -Force release | Out-Null
-Copy-Item dist\StarDJWrapped.exe release\StarDJWrapped-windows.exe -Force
-Write-Host "Built release\StarDJWrapped-windows.exe"
+Copy-Item dist\StarDJWrapped.exe release\Star-DJ-Wrapped-Windows.exe -Force
+Write-Host "Built release\Star-DJ-Wrapped-Windows.exe"

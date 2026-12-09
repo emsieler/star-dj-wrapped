@@ -8,12 +8,12 @@ for any year or all time, with iPhone-sized images to share.
 Get the latest version from **[Releases](https://github.com/emsieler/star-dj-wrapped/releases/latest)**
 (copies are also in the [`release/`](release/) folder). Nothing else to install.
 
-- **Mac with Apple Silicon (M1 or newer):** `Star-DJ-Wrapped-mac-arm64.zip`.
-- **Mac with Intel:** `Star-DJ-Wrapped-mac-x86_64.zip`.
+- **Mac with Apple Silicon (M1 or newer):** `Star-DJ-Wrapped-Mac-Apple-Silicon.zip`.
+- **Mac with Intel:** `Star-DJ-Wrapped-Mac-Intel.zip`.
 
   Not sure which Mac you have? Apple menu → **About This Mac**: "Chip: Apple M…" is
   Apple Silicon, "Processor: …Intel…" is Intel. Unzip it and open *Star DJ Wrapped*.
-- **Windows:** `StarDJWrapped-windows.exe`. Double-click it.
+- **Windows:** `Star-DJ-Wrapped-Windows.exe`. Double-click it.
 
 It opens in your web browser. Choose your Rekordbox library (it's usually
 found for you), click **Make my Wrapped**, then pick a year or *All time*.
@@ -83,7 +83,7 @@ Needs Python 3.11 or newer.
   includes Intel code) under Rosetta:
   `PYTHON=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 scripts/build_mac.sh x86_64`
 - Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1`
-  → `release\StarDJWrapped-windows.exe`
+  → `release\Star-DJ-Wrapped-Windows.exe`
 
 Both scripts set up a virtual environment, run the tests, and package the app with
 PyInstaller (`star_dj_wrapped.spec`). To run from source instead:

@@ -13,6 +13,8 @@ ARCH="${1:-$(uname -m)}"
 PYTHON="${PYTHON:-python3}"
 RUN=(arch "-$ARCH")
 VENV=".venv-$ARCH"
+case "$ARCH" in arm64) NAME=Apple-Silicon ;; x86_64) NAME=Intel ;; *) NAME=$ARCH ;; esac
+ZIP="release/Star-DJ-Wrapped-Mac-$NAME.zip"
 [[ -x "$VENV/bin/python" ]] || "${RUN[@]}" "$PYTHON" -m venv "$VENV"
 "${RUN[@]}" "$VENV/bin/python" -c "import platform, sys; m = platform.machine(); sys.exit(0 if m == '$ARCH' else 'Python runs as ' + m + ', not $ARCH')"
 "${RUN[@]}" "$VENV/bin/python" -m pip install -q -r requirements.txt pyinstaller
@@ -21,6 +23,6 @@ rm -rf "build/$ARCH" "dist/$ARCH"
 "${RUN[@]}" "$VENV/bin/python" -m PyInstaller --noconfirm --distpath "dist/$ARCH" --workpath "build/$ARCH" star_dj_wrapped.spec
 lipo -archs "dist/$ARCH/Star DJ Wrapped.app/Contents/MacOS/Star DJ Wrapped"
 mkdir -p release
-rm -f "release/Star-DJ-Wrapped-mac-$ARCH.zip"
-ditto -c -k --keepParent "dist/$ARCH/Star DJ Wrapped.app" "release/Star-DJ-Wrapped-mac-$ARCH.zip"
-echo "Built release/Star-DJ-Wrapped-mac-$ARCH.zip"
+rm -f "$ZIP"
+ditto -c -k --keepParent "dist/$ARCH/Star DJ Wrapped.app" "$ZIP"
+echo "Built $ZIP"
