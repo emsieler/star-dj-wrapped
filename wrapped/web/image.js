@@ -36,8 +36,11 @@ function loadImage(src) {
   });
 }
 
-async function coverFor(id, fallback) {
-  return (id && (await loadImage(`/api/cover/${encodeURIComponent(id)}`))) || fallback;
+const apiCover = (id) => `/api/cover/${encodeURIComponent(id)}`;
+
+async function coverFor(id, fallback, coverUrl) {
+  const src = id && coverUrl(id);
+  return (src && (await loadImage(src))) || fallback;
 }
 
 function roundRect(ctx, x, y, w, h, r) {
@@ -84,7 +87,7 @@ function drawBackground(ctx, { width, height }) {
  * "artists"; label is the period shown, e.g. "2026" or "All time".
  * Returns the canvas.
  */
-export async function renderWrappedImage(data, { kind, label }) {
+export async function renderWrappedImage(data, { kind, label, coverUrl = apiCover }) {
   const { width, height, scale } = PHONE;
   const canvas = document.createElement("canvas");
   canvas.width = width * scale;
@@ -95,9 +98,9 @@ export async function renderWrappedImage(data, { kind, label }) {
 
   const artists = kind === "artists";
   const items = (artists ? data.top_artists : data.top_tracks) || [];
-  const [logo, fallback] = await Promise.all([loadImage("/star-logo.png"), loadImage("/star-cover.png")]);
+  const [logo, fallback] = await Promise.all([loadImage("star-logo.png"), loadImage("star-cover.png")]);
   const covers = await Promise.all(
-    items.map((item) => coverFor(artists ? item.cover_id : item.has_cover ? item.id : null, fallback))
+    items.map((item) => coverFor(artists ? item.cover_id : item.has_cover ? item.id : null, fallback, coverUrl))
   );
 
   drawBackground(ctx, PHONE);
@@ -191,8 +194,8 @@ export async function renderWrappedImage(data, { kind, label }) {
 }
 
 /** Draw the image and download it as a PNG. */
-export async function downloadWrappedImage(data, { kind, label, period }) {
-  const canvas = await renderWrappedImage(data, { kind, label });
+export async function downloadWrappedImage(data, { kind, label, period, coverUrl }) {
+  const canvas = await renderWrappedImage(data, { kind, label, coverUrl });
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

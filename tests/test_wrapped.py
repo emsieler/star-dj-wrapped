@@ -144,3 +144,19 @@ def test_server_loads_a_library_and_serves_wrapped(home):
     call("/api/quit", {})
     thread.join(5)
     assert not thread.is_alive()
+
+
+def test_website_shares_the_apps_page_files():
+    """docs/ (the website) uses copies of these; keep them the same."""
+    root = Path(__file__).resolve().parent.parent
+    for name in ("image.js", "style.css", "star-logo.png", "star-cover.png"):
+        assert (root / "docs" / name).read_bytes() == (root / "wrapped" / "web" / name).read_bytes(), name
+
+
+def test_website_uses_the_same_key():
+    """docs/rekordbox.js carries the same obfuscated key as wrapped/key.py."""
+    from wrapped import key
+
+    text = (Path(__file__).resolve().parent.parent / "docs" / "rekordbox.js").read_text()
+    assert f'const BLOB = "{key._BLOB.decode()}";' in text
+    assert f'const BLOB_KEY = "{key._BLOB_KEY.decode()}";' in text

@@ -1,0 +1,43 @@
+/* Only the website (docs/): the shared look is in style.css. */
+.drop {
+  margin: 24px 0 8px;
+  padding: 28px 20px;
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+  background: var(--row);
+  text-align: center;
+}
+
+.drop.over {
+  border-color: var(--accent);
+  background: rgba(255, 77, 141, 0.08);
+}
+
+.drop p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+button.big {
+  padding: 12px 22px;
+  font-size: 17px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.foot {
+  max-width: 824px;
+  margin: 8px auto 32px;
+  padding: 0 32px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.foot a {
+  color: var(--accent);
+}

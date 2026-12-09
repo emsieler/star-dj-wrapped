@@ -3,6 +3,16 @@
 Your DJ year, wrapped: your top 10 tracks and top 10 artists from Rekordbox,
 for any year or all time, with iPhone-sized images to share.
 
+## Use it in your browser
+
+**[emsieler.github.io/star-dj-wrapped](https://emsieler.github.io/star-dj-wrapped/)**:
+nothing to install. Choose your Rekordbox folder (the one with `master.db` in
+it) and your Wrapped appears. It all happens in your browser tab: your library
+is decrypted and read in memory, nothing is uploaded, and your files are never
+changed. Works in Chrome, Edge, Safari and Firefox.
+
+Or download the app, which finds your library for you:
+
 ## Download
 
 Get the latest version from **[Releases](https://github.com/emsieler/star-dj-wrapped/releases/latest)**
@@ -42,9 +52,11 @@ Rekordbox 6 and 7 only.
 The app isn't signed with an Apple or Microsoft developer certificate, so your
 computer will ask before opening it:
 
-- **Mac:** if it says it "can't be opened", open **System Settings → Privacy &
-  Security**, scroll down and click **Open Anyway** next to *Star DJ Wrapped*.
-  (Or right-click the app, choose **Open**, then **Open**.)
+- **Mac:** right-click (or Control-click) *Star DJ Wrapped* and choose
+  **Open**, then click **Open** again. You only need to do this once.
+  If there's no Open button (newer macOS versions), open **System Settings →
+  Privacy & Security**, scroll down and click **Open Anyway** next to
+  *Star DJ Wrapped*.
 - **Windows:** if SmartScreen says "Windows protected your PC", click **More
   info**, then **Run anyway**.
 
@@ -78,12 +90,14 @@ drive (`PIONEER/Master/master.db`).
 
 Needs Python 3.11 or newer.
 
-- Mac: `scripts/build_mac.sh` → `release/Star-DJ-Wrapped-mac-<arch>.zip` for
-  this Mac. For Intel on an Apple Silicon Mac, use a python.org Python (it
+- Mac: `scripts/build_mac.sh` → `release/Star-DJ-Wrapped-Mac-Apple-Silicon.zip`
+  (or `-Intel.zip`) for this Mac. For Intel on an Apple Silicon Mac, use a python.org Python (it
   includes Intel code) under Rosetta:
   `PYTHON=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 scripts/build_mac.sh x86_64`
 - Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1`
-  → `release\Star-DJ-Wrapped-Windows.exe`
+  → `release\Star-DJ-Wrapped-Windows.exe`. GitHub also builds it: run the
+  *Windows build* workflow in the Actions tab (it runs on every new release too)
+  and it's attached to the latest release.
 
 Both scripts set up a virtual environment, run the tests, and package the app with
 PyInstaller (`star_dj_wrapped.spec`). To run from source instead:
@@ -95,6 +109,11 @@ python -m venv .venv
 ```
 
 Tests: `.venv/bin/python -m pytest -q tests`.
+
+The website is the `docs/` folder, served by GitHub Pages. It shares
+`image.js`, `style.css` and the logos with the app (`wrapped/web/`): copy them
+across when they change (a test checks). To try it locally:
+`python3 -m http.server -d docs 8765`, then open http://127.0.0.1:8765.
 
 Settings for testing: `STAR_DJ_WRAPPED_HOME` (work folder),
 `STAR_DJ_WRAPPED_PORT`, and `STAR_DJ_WRAPPED_NO_OPEN=1` (don't open a browser).

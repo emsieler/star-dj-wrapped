@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Star DJ Wrapped</title>
+    <meta name="description" content="Your DJ year, wrapped: your top 10 tracks and artists from Rekordbox, made in your browser. Nothing is uploaded." />
+    <link rel="icon" href="star-logo.png" />
+    <link rel="apple-touch-icon" href="star-logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><img src="star-logo.png" alt="" /><span>star dj <b>wrapped</b></span></div>
+      <div class="top-actions">
+        <button type="button" id="change" hidden>Choose another library</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="setup" class="setup">
+        <h1>Your DJ year, <em>wrapped.</em></h1>
+        <p class="lead">
+          Your top 10 tracks and artists from Rekordbox, for any year or all time, with iPhone-sized images to share.
+          It all happens in this browser tab: <b>nothing is uploaded</b>, and your Rekordbox library is only read, never changed.
+        </p>
+
+        <div class="drop" id="drop">
+          <button type="button" class="primary big" id="pick-folder">Choose your Rekordbox folder</button>
+          <p>or drag the folder here · <button type="button" class="link" id="pick-files">choose master.db instead</button></p>
+          <input type="file" id="folder" webkitdirectory hidden />
+          <input type="file" id="files" multiple hidden />
+        </div>
+        <p class="hint" id="upload-hint">
+          Your browser may ask to "upload" the folder's files. That's its standard wording: they're read here on your
+          computer and don't go anywhere.
+        </p>
+        <p class="error" id="setup-error" hidden></p>
+
+        <details class="help" id="help" open>
+          <summary>Where's my Rekordbox folder?</summary>
+          <div id="help-body"></div>
+        </details>
+      </section>
+
+      <section id="wrapped" class="wrapped" hidden>
+        <div class="bar">
+          <div class="tabs" id="tabs" role="tablist"></div>
+          <div class="exports">
+            <span>Save for iPhone</span>
+            <button type="button" data-export="tracks">Top tracks</button>
+            <button type="button" data-export="artists">Top artists</button>
+          </div>
+        </div>
+        <div id="content"></div>
+        <p class="note" id="note"></p>
+      </section>
+      <p class="status" id="status" hidden></p>
+    </main>
+
+    <footer class="foot">
+      Rekordbox 6 and 7. Open source (MIT) on
+      <a href="https://github.com/emsieler/star-dj-wrapped">GitHub</a>, where there's also a
+      <a href="https://github.com/emsieler/star-dj-wrapped/releases/latest">Mac and Windows app</a> that finds your library for you.
+    </footer>
+
+    <script src="vendor/sql-wasm.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
