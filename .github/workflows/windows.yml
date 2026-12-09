@@ -1,0 +1,36 @@
+# Build the Windows app on GitHub's Windows machines. Run it from the Actions
+# tab (Run workflow), or it runs when a release is published; either way the
+# .exe is attached to the latest release.
+name: Windows build
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Star-DJ-Wrapped-Windows
+          path: release/Star-DJ-Wrapped-Windows.exe
+      - name: Attach to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          [ -n "$TAG" ] || TAG="$(gh release view --json tagName -q .tagName)"
+          gh release upload "$TAG" release/Star-DJ-Wrapped-Windows.exe --clobber
