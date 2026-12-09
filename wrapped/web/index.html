@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Star DJ Wrapped</title>
+    <link rel="icon" href="/star-logo.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><img src="/star-logo.png" alt="" /><span>star dj <b>wrapped</b></span></div>
+      <div class="top-actions">
+        <button type="button" id="change" hidden>Change library</button>
+        <button type="button" id="refresh" hidden>Refresh</button>
+        <button type="button" id="quit">Quit</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="setup" class="setup" hidden>
+        <h1>Your DJ year, <em>wrapped.</em></h1>
+        <p class="lead">
+          Point Star DJ Wrapped at your Rekordbox library. It makes a copy and reads only the copy:
+          your Rekordbox library is never changed.
+        </p>
+        <div id="found" class="found"></div>
+        <form id="pick-form" class="pick">
+          <input id="path" type="text" placeholder="Path to Rekordbox's master.db (or its folder)" spellcheck="false" />
+          <button type="button" id="browse">Browse…</button>
+          <button type="submit" class="primary" id="load">Make my Wrapped</button>
+        </form>
+        <div class="missing" id="missing" hidden>
+          <b>Couldn't find a Rekordbox library on this computer.</b>
+          If your library is on a drive, plug it in, then <button type="button" class="link" id="rescan">look again</button>.
+          Or find it with the steps below.
+        </div>
+        <details class="help" id="help">
+          <summary>Where's my Rekordbox library?</summary>
+          <div id="help-body"></div>
+        </details>
+        <p class="error" id="setup-error" hidden></p>
+      </section>
+
+      <section id="wrapped" class="wrapped" hidden>
+        <div class="bar">
+          <div class="tabs" id="tabs" role="tablist"></div>
+          <div class="exports">
+            <span>Save for iPhone</span>
+            <button type="button" data-export="tracks">Top tracks</button>
+            <button type="button" data-export="artists">Top artists</button>
+          </div>
+        </div>
+        <div id="content"></div>
+        <p class="note" id="note"></p>
+      </section>
+      <p class="status" id="status" hidden></p>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

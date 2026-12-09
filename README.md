@@ -1,0 +1,94 @@
+# Star DJ Wrapped
+
+Your DJ year, wrapped: your top 10 tracks and top 10 artists from Rekordbox,
+for any year or all time, with iPhone-sized images to share.
+
+## Download
+
+From the [`release/`](release/) folder:
+
+- **Mac (Apple Silicon):** `Star-DJ-Wrapped-mac-arm64.zip`. Unzip it and open *Star DJ Wrapped*.
+- **Windows:** `StarDJWrapped-windows.exe`. Double-click it.
+
+It opens in your web browser. Choose your Rekordbox library (it's usually
+found for you), click **Make my Wrapped**, then pick a year or *All time*.
+**Save for iPhone** downloads a 1170 × 2532 image of your top tracks or top
+artists. Click **Quit** when you're done (or just close the tab; the app
+stops by itself a few minutes later).
+
+### Where's my Rekordbox library?
+
+Usually you don't need to know: Star DJ Wrapped reads Rekordbox's own settings
+and finds it, even on an external drive. If it can't:
+
+- **Mac:** `~/Library/Pioneer/rekordbox/master.db`. Finder hides `Library`; in
+  the Browse window press ⌘⇧G and paste `~/Library/Pioneer/rekordbox`.
+- **Windows:** `%APPDATA%\Pioneer\rekordbox\master.db`
+  (`C:\Users\you\AppData\Roaming\Pioneer\rekordbox`). Paste
+  `%APPDATA%\Pioneer\rekordbox` into the Browse window's address bar.
+- **On a drive:** plug it in; it's `PIONEER/Master/master.db` on the drive.
+- **Still not sure?** In Rekordbox, **Preferences → Advanced → Database** shows
+  where your library is.
+
+Rekordbox 6 and 7 only.
+
+### The first time you open it
+
+The app isn't signed with an Apple or Microsoft developer certificate, so your
+computer will ask before opening it:
+
+- **Mac:** if it says it "can't be opened", open **System Settings → Privacy &
+  Security**, scroll down and click **Open Anyway** next to *Star DJ Wrapped*.
+  (Or right-click the app, choose **Open**, then **Open**.)
+- **Windows:** if SmartScreen says "Windows protected your PC", click **More
+  info**, then **Run anyway**.
+
+## Your library is safe
+
+Star DJ Wrapped never changes your Rekordbox library. It copies `master.db`
+(and its `-wal` / `-shm` files) into its own folder and reads only that copy;
+cover art is copied there too before it's shown. Nothing leaves your computer:
+the app runs a small web page on `127.0.0.1` that only your own browser can
+reach.
+
+Its folder:
+
+- Mac: `~/Library/Application Support/Star DJ Wrapped`
+- Windows: `%LOCALAPPDATA%\Star DJ Wrapped`
+
+Delete it any time.
+
+## Where the numbers come from
+
+- **A year** comes from Rekordbox's **History**: every play in every session
+  that year. Plays only count if Rekordbox recorded them (playing from
+  Rekordbox, or CDJ history imported into Rekordbox).
+- **All time** uses each track's Rekordbox **play count**.
+- A track with several artists ("A, B & C feat. D") counts for each artist.
+
+Works with Rekordbox 6 and 7. Your library can be on your computer or on a
+drive (`PIONEER/Master/master.db`).
+
+## Building it yourself
+
+Needs Python 3.11 or newer.
+
+- Mac: `scripts/build_mac.sh` → `release/Star-DJ-Wrapped-mac-<arch>.zip`
+- Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1`
+  → `release\StarDJWrapped-windows.exe`
+
+Both scripts set up `.venv`, run the tests, and package the app with
+PyInstaller (`star_dj_wrapped.spec`). To run from source instead:
+
+```
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt   # Windows: .venv\Scripts\pip
+.venv/bin/python main.py
+```
+
+Tests: `.venv/bin/python -m pytest -q tests`.
+
+Settings for testing: `STAR_DJ_WRAPPED_HOME` (work folder),
+`STAR_DJ_WRAPPED_PORT`, and `STAR_DJ_WRAPPED_NO_OPEN=1` (don't open a browser).
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the open-source code it uses.
