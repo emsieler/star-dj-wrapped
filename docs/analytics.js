@@ -27,6 +27,21 @@ function visitorId() {
 
 const id = enabled ? visitorId() : null;
 
+// Visiting with ?internal=1 marks this browser as ours (the developer's or a
+// test's): its events carry internal: true, so PostHog's "filter out internal
+// and test users" can leave them out. ?internal=0 unmarks it.
+function internalBrowser() {
+  try {
+    const flag = new URLSearchParams(location.search).get("internal");
+    if (flag === "1") localStorage.setItem("star-dj-wrapped-internal", "1");
+    if (flag === "0") localStorage.removeItem("star-dj-wrapped-internal");
+    return localStorage.getItem("star-dj-wrapped-internal") === "1";
+  } catch {
+    return false;
+  }
+}
+const internal = enabled && internalBrowser();
+
 export const platform = /Windows/i.test(navigator.userAgent)
   ? "windows"
   : /Mac/i.test(navigator.userAgent)
@@ -42,6 +57,7 @@ export function track(event, properties = {}) {
     distinct_id: id,
     properties: {
       ...properties,
+      ...(internal ? { internal: true } : {}),
       platform,
       $current_url: location.origin + location.pathname,
       $process_person_profile: false,
