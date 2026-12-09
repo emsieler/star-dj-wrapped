@@ -16,7 +16,8 @@ to find and choose your Rekordbox folder yourself (the page shows where it
 usually is). The app finds your library automatically, even on an external
 drive.
 
-Or download the app:
+Or download the app. It makes a copy of your library (`master.db`) and works
+only from that copy, never the real one (see [Your library is safe](#your-library-is-safe)):
 
 ## Download
 
