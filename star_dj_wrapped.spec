@@ -24,5 +24,5 @@ if is_mac:
         info_plist={"CFBundleShortVersionString": "1.0.0", "LSUIElement": False, "NSHighResolutionCapable": True},
     )
 else:
-    # One file: double-click StarDJWrapped.exe. console=False hides the black window.
-    exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name="StarDJWrapped", console=False, icon="assets/icon.ico")
+    # One file: double-click Star DJ Wrapped.exe. console=False hides the black window.
+    exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name="Star DJ Wrapped", console=False, icon="assets/icon.ico")
