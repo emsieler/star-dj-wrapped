@@ -5,9 +5,10 @@ for any year or all time, with iPhone-sized images to share.
 
 ## Download
 
-From the [`release/`](release/) folder:
+Get the latest version from **[Releases](https://github.com/emsieler/star-dj-wrapped/releases/latest)**
+(copies are also in the [`release/`](release/) folder). Nothing else to install.
 
-- **Mac (Apple Silicon):** `Star-DJ-Wrapped-mac-arm64.zip`. Unzip it and open *Star DJ Wrapped*.
+- **Mac (Apple Silicon, M1 or newer):** `Star-DJ-Wrapped-mac-arm64.zip`. Unzip it and open *Star DJ Wrapped*.
 - **Windows:** `StarDJWrapped-windows.exe`. Double-click it.
 
 It opens in your web browser. Choose your Rekordbox library (it's usually
