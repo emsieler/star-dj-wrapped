@@ -1,6 +1,7 @@
 import { downloadWrappedImage } from "./image.js";
 import { decryptLibrary, readLibrary } from "./rekordbox.js";
 import { allTime, forYear, years } from "./stats.js";
+import { pageview, track } from "./analytics.js";
 
 const $ = (id) => document.getElementById(id);
 const number = new Intl.NumberFormat();
@@ -12,6 +13,7 @@ let lib = null; // {tracks, plays, hasCover(id), cover(id) -> Promise<url|null>,
 let period = null;
 let data = null;
 const coverUrls = new Map(); // track id -> object URL, for the covers on screen
+let attempts = 0; // libraries chosen since the page opened
 
 function status(text) {
   $("status").hidden = !text;
@@ -98,8 +100,28 @@ async function fromDrop(items) {
   return fromFiles(files);
 }
 
-async function load(source) {
+// Why loading failed, as a category (never the file or its contents).
+function failure(err) {
+  const text = String(err?.message || err);
+  if (/isn't a Rekordbox/.test(text)) return "not_rekordbox";
+  if (/doesn't look like a Rekordbox/.test(text)) return "unexpected_tables";
+  if (err?.name === "NotReadableError" || err?.name === "NotFoundError") return "file_unreadable";
+  return "other";
+}
+
+async function load(source, method) {
+  attempts += 1;
+  const attempt = attempts;
+  const started = performance.now();
+  track("library_chosen", {
+    method,
+    attempt,
+    found_master_db: Boolean(source),
+    has_wal: Boolean(source?.wal),
+    folder: Boolean(source?.folder),
+  });
   if (!source) {
+    track("library_failed", { method, attempt, reason: "no_master_db" });
     return showSetup("Couldn't find master.db there. Choose the folder that has master.db in it (see below).");
   }
   $("setup").hidden = true;
@@ -127,8 +149,19 @@ async function load(source) {
     status("");
     period = years(lib)[0] || "all";
     await showWrapped();
+    track("wrapped_made", {
+      method,
+      attempt,
+      seconds: Math.round((performance.now() - started) / 100) / 10,
+      years: years(lib).length,
+      latest_year: years(lib)[0] || null,
+      has_history: lib.plays.length > 0,
+      has_wal: lib.withWal,
+      covers_shown: coverUrls.size > 0 && [...coverUrls.values()].some(Boolean),
+    });
   } catch (err) {
     console.error(err);
+    track("library_failed", { method, attempt, reason: failure(err), error: err?.name || "Error" });
     status("");
     showSetup(err.message || String(err));
   }
@@ -209,6 +242,7 @@ $("tabs").addEventListener("click", (event) => {
   const button = event.target.closest("[data-period]");
   if (!button) return;
   period = button.dataset.period;
+  track("tab_switched", { period: period === "all" ? "all_time" : "year" });
   showWrapped();
 });
 
@@ -216,6 +250,7 @@ document.querySelectorAll("[data-export]").forEach((button) =>
   button.addEventListener("click", async () => {
     if (!data?.plays) return;
     button.disabled = true;
+    track("image_saved", { kind: button.dataset.export, period: period === "all" ? "all_time" : "year" });
     try {
       await downloadWrappedImage(data, { kind: button.dataset.export, label: period === "all" ? "All time" : period, period, coverUrl });
     } finally {
@@ -230,7 +265,7 @@ for (const id of ["folder", "files"]) {
   $(id).addEventListener("change", (event) => {
     const list = [...event.target.files];
     event.target.value = "";
-    if (list.length) load(fromFiles(list));
+    if (list.length) load(fromFiles(list), id === "folder" ? "folder" : "files");
   });
 }
 
@@ -246,9 +281,16 @@ document.addEventListener("drop", async (event) => {
   event.preventDefault();
   drop.classList.remove("over");
   if ($("setup").hidden) return;
-  load(await fromDrop(event.dataTransfer.items));
+  load(await fromDrop(event.dataTransfer.items), "drop");
 });
 
-$("change").addEventListener("click", () => showSetup());
+$("change").addEventListener("click", () => {
+  track("change_library_clicked");
+  showSetup();
+});
+$("pick-folder").addEventListener("click", () => track("picker_opened", { method: "folder" }));
+$("pick-files").addEventListener("click", () => track("picker_opened", { method: "files" }));
+document.querySelectorAll("[data-track]").forEach((link) => link.addEventListener("click", () => track(link.dataset.track)));
 
 showSetup();
+pageview();

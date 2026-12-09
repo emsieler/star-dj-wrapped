@@ -8,8 +8,16 @@ for any year or all time, with iPhone-sized images to share.
 **[emsieler.github.io/star-dj-wrapped](https://emsieler.github.io/star-dj-wrapped/)**:
 nothing to install. Choose your Rekordbox folder (the one with `master.db` in
 it) and your Wrapped appears. It all happens in your browser tab: your library
-is decrypted and read in memory, nothing is uploaded, and your files are never
+is decrypted and read in memory, it's never uploaded, and your files are never
 changed. Works in Chrome, Edge, Safari and Firefox.
+
+The website counts anonymous usage with [PostHog](https://posthog.com) to see
+whether it works for people: page visits, whether loading a library worked
+(or why not, as a category like "not a Rekordbox library"), and whether a
+Wrapped was made and an image saved. It never sends anything from your
+library (no track or artist names, play counts, file names or paths), sets no
+cookies, and sends nothing if your browser asks sites not to track you. See
+`docs/analytics.js`. The apps send nothing.
 
 **Website or app?** The website can't look around your computer, so you have
 to find and choose your Rekordbox folder yourself (the page shows where it
